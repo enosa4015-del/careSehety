@@ -612,7 +612,7 @@ function productAskUrl(p) {
 function productOrderUrl(p, qty) {
   const q = clamp(parseInt(qty, 10) || 1, 1, 99);
   const text = state.lang === 'ar'
-    ? 'مرحبًا صحتي كير،\n\nأرغب في طلب:\n- ' + pName(p) + ' (' + p.id + ') × ' + q + '\n\nيرجى تأكيد التوفر وتفاصيل التوصيل.\n\nشكرًا لكم.'
+    ? 'مرحبًا صحتي كير :\n\nأرغب في طلب:\n- ' + pName(p) + ' (' + p.id + ') × ' + q + '\n\nيرجى تأكيد الطلب وتفاصيل التوصيل.\n\nشكرًا لكم.'
     : 'Hello Sehety Care,\n\nI would like to order:\n- ' + pName(p) + ' (' + p.id + ') × ' + q + '\n\nPlease confirm availability and delivery details.\n\nThank you.';
   return waUrl(text);
 }
@@ -628,7 +628,7 @@ function orderMessage(customer) {
   const ar = state.lang === 'ar';
   const lines = [];
   if (ar) {
-    lines.push('مرحبًا صحتي كير،', '', 'أرغب في تقديم طلب.', '');
+    lines.push('مرحبًا صحتي كير :', '', 'أرغب في تقديم طلب.', '');
     lines.push('الاسم: ' + customer.name);
     lines.push('الهاتف: ' + customer.phone);
     lines.push('العنوان: ' + customer.address);
@@ -638,7 +638,7 @@ function orderMessage(customer) {
       const p = getProduct(it.id);
       if (p) lines.push('- ' + pName(p) + ' × ' + it.qty + ' — ' + formatPrice(p.price * it.qty));
     });
-    lines.push('', 'الإجمالي: ' + formatPrice(subtotal()), '', 'يرجى تأكيد التوفر وتفاصيل التوصيل.', '', 'شكرًا لكم.');
+    lines.push('', 'الإجمالي: ' + formatPrice(subtotal()), '', 'يرجى تأكيد الطلب  وتفاصيل التوصيل.', '', 'شكرًا لكم.');
   } else {
     lines.push('Hello Sehety Care,', '', 'I would like to place an order.', '');
     lines.push('Customer Name: ' + customer.name);
@@ -1699,7 +1699,7 @@ function bindEvents() {
       }
       const ar = state.lang === 'ar';
       const text = ar
-        ? 'مرحبًا صحتي كير،\n\nالاسم: ' + name.value.trim() + '\nالهاتف: ' + phone.value.trim() + '\n\nالرسالة:\n' + message.value.trim()
+        ? 'مرحبًا صحتي كير : \n\nالاسم: ' + name.value.trim() + '\nالهاتف: ' + phone.value.trim() + '\n\nالرسالة:\n' + message.value.trim()
         : 'Hello Sehety Care,\n\nName: ' + name.value.trim() + '\nPhone: ' + phone.value.trim() + '\n\nMessage:\n' + message.value.trim();
       openWa(waUrl(text));
       contactForm.reset();
