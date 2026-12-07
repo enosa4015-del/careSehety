@@ -16,9 +16,9 @@
 'use strict';
 
 const CONFIG = {
-  whatsappNumber: '201000000000',
-  phoneDisplay: '+20 100 000 0000',
-  phoneHref: '+201000000000',
+  whatsappNumber: '201028100880',
+  phoneDisplay: '+201028100880',
+  phoneHref: '+201028100880',
   email: 'hello@sehetycare.com',
   social: {
     facebook: '',
